@@ -85,6 +85,38 @@ class LocalDatabase {
     }
   }
 
+  // Repeat preference (M2, Mushaf): the user's last repeat choice
+  // (ayah / range / off + the range). Playback itself is M3; only
+  // the choice is stored here so it survives a restart.
+  static const String _repeatModeKey = 'repeat_mode';
+  static const String _repeatFromKey = 'repeat_from';
+  static const String _repeatToKey = 'repeat_to';
+
+  /// Repeat choice as ('surah:ayah') keys, or null when unset.
+  ({String mode, String? from, String? to}) get repeatPreference => (
+    mode: _prefs?.getString(_repeatModeKey) ?? 'off',
+    from: _prefs?.getString(_repeatFromKey),
+    to: _prefs?.getString(_repeatToKey),
+  );
+
+  Future<void> saveRepeatPreference({
+    required String mode,
+    String? from,
+    String? to,
+  }) async {
+    await _prefs?.setString(_repeatModeKey, mode);
+    if (from == null) {
+      await _prefs?.remove(_repeatFromKey);
+    } else {
+      await _prefs?.setString(_repeatFromKey, from);
+    }
+    if (to == null) {
+      await _prefs?.remove(_repeatToKey);
+    } else {
+      await _prefs?.setString(_repeatToKey, to);
+    }
+  }
+
   Future<void> clearDemoUser() async {
     await _prefs?.remove(_demoUserIdKey);
     await _prefs?.remove(_demoUserNameKey);
