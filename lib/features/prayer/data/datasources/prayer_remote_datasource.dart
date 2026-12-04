@@ -20,13 +20,17 @@ class PrayerRemoteDataSource {
 
   static const String _baseUrl = 'https://api.aladhan.com/v1/timings';
 
-  Future<DayPrayerTimes> getPrayerTimes(DateTime date) async {
+  Future<DayPrayerTimes> getPrayerTimes(
+    DateTime date, {
+    double latitude = AppConstants.defaultLatitude,
+    double longitude = AppConstants.defaultLongitude,
+  }) async {
     final day = date.day.toString().padLeft(2, '0');
     final month = date.month.toString().padLeft(2, '0');
     final uri = Uri.parse(
       '$_baseUrl/$day-$month-${date.year}'
-      '?latitude=${AppConstants.defaultLatitude}'
-      '&longitude=${AppConstants.defaultLongitude}'
+      '?latitude=$latitude'
+      '&longitude=$longitude'
       '&method=5',
     );
     http.Response response;

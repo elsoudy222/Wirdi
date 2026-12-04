@@ -5,14 +5,18 @@ import '../models/prayer_times.dart';
 
 /// On-device prayer-times calculation (adhan package, Egyptian
 /// method — the General Authority of Survey angles — Shafi Asr).
-/// Works fully offline. Location is Cairo for now; real GPS location
-/// comes in a later stage.
+/// Works fully offline. Location defaults to Cairo; M2 passes the
+/// real GPS location when available (see [LocationService]).
 class PrayerLocalDataSource {
-  DayPrayerTimes getPrayerTimes(DateTime date) {
+  DayPrayerTimes getPrayerTimes(
+    DateTime date, {
+    double latitude = AppConstants.defaultLatitude,
+    double longitude = AppConstants.defaultLongitude,
+  }) {
     final params = CalculationMethod.egyptian.getParameters();
     params.madhab = Madhab.shafi;
     final times = PrayerTimes(
-      Coordinates(AppConstants.defaultLatitude, AppConstants.defaultLongitude),
+      Coordinates(latitude, longitude),
       DateComponents.from(date),
       params,
     );

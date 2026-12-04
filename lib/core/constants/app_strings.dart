@@ -87,4 +87,64 @@ abstract final class AppStrings {
   // Placeholders (M0 only — replaced by real data in later stages).
   static const String placeholderNote =
       'شاشة تجريبية في M0 — البيانات الحقيقية تأتي في المراحل التالية.';
+
+  // Mushaf (M2)
+  static const String mushafTitle = 'المصحف';
+  static const String surahListTitle = 'فهرس السور';
+  static const String jumpToPage = 'الانتقال إلى صفحة';
+  static const String pageNumberLabel = 'رقم الصفحة';
+  static const String goToPage = 'انتقال';
+  static const String pageNumberInvalid = 'اكتب رقم صفحة بين 1 و 604.';
+  static const String juzLabel = 'الجزء';
+  static const String pageLabel = 'صفحة';
+  static const String bookmarksTitle = 'الإشارات المرجعية';
+  static const String noBookmarks = 'لا توجد صفحات محفوظة بعد — احفظ أي صفحة من المصحف.';
+  static const String bookmarkAdded = 'تم حفظ الصفحة في الإشارات المرجعية.';
+  static const String bookmarkRemoved = 'تم حذف الصفحة من الإشارات المرجعية.';
+  static const String bookmarkDelete = 'حذف الإشارة';
+  static const String tafsirTitle = 'التفسير';
+  static const String tafsirMuyassar = 'التفسير الميسر';
+  static const String tafsirLoading = 'جارٍ تحميل التفسير...';
+  static const String tafsirOffline =
+      'لا يوجد اتصال بالإنترنت، وهذا التفسير غير محفوظ على جهازك بعد — جرّبه عند الاتصال وسيُحفظ تلقائيًا.';
+  static const String tafsirError = 'تعذر تحميل التفسير — حاول مرة أخرى.';
+  static const String ayahCopied = 'تم النسخ — شاركه من أي تطبيق.';
+  static const String favouriteAdded = 'تمت الإضافة إلى المفضلة.';
+  static const String favouriteRemoved = 'تمت الإزالة من المفضلة.';
+  static const String recitationComing =
+      'التلاوة تأتي في M3 — هنا تستمع للآية بأكثر من شيخ.';
+  static const String repeatAyah = 'تكرار الآية';
+  static const String repeatRange = 'تكرار نطاق';
+  static const String repeatOff = 'إيقاف التكرار';
+  static const String repeatSet = 'تم ضبط التكرار — التشغيل نفسه يأتي في M3.';
+  static const String mushafLoadError =
+      'تعذر تحميل الصفحة — حاول مرة أخرى.';
+  static const String surahLabel = 'سورة';
+  static const String ayahLabel = 'آية';
+
+  // Wird (M2)
+  static const String wirdTitle = 'الورد اليومي';
+  static const String wirdSetupTitle = 'إعداد الورد';
+  static const String wirdModePages = 'صفحات';
+  static const String wirdModeAhzab = 'أحزاب';
+  static const String wirdModeAjzaa = 'أجزاء';
+  static const String wirdAmountLabel = 'الكمية في اليوم';
+  static const String wirdSaveSettings = 'حفظ الإعداد';
+  static const String wirdSettingsSaved = 'تم حفظ إعداد الورد.';
+  static const String khatmaInDaysPrefix = 'تختم في';
+  static const String khatmaInDaysSuffix = 'يوم';
+  static const String khatmaComplete = 'أكملت الختمة — ابدأ ختمة جديدة.';
+  static const String wirdCompletedToday = 'تم الورد اليوم — تقبّل الله.';
+  static const String wirdCompleteLocked =
+      'اقرأ حتى نهاية الورد أولًا، ثم اضغط «أتممت القراءة».';
+  static const String previousWirds = 'أوراد سابقة مكتملة';
+  static const String upcomingWirds = 'أوراد متبقية في الختمة';
+  static const String wirdProgressLabel = 'تقدّم الختمة';
+  static const String wirdFromTo = 'من';
+  static const String wirdTo = 'إلى';
+  static const String wirdLoadError = 'تعذر تحميل الورد — حاول مرة أخرى.';
+
+  // Location (M2)
+  static const String locationFallbackNote =
+      'تعذّر تحديد موقعك — تُحسب المواقيت للقاهرة.';
 }
