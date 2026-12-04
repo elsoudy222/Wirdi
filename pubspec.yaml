@@ -1,0 +1,40 @@
+name: wirdi
+description: "Wirdi (وردي) — Arabic-only offline-first Quran daily-wird app."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+
+  # State management — Cubit only, per architecture.
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+  # Dependency injection.
+  get_it: ^9.0.0
+  # Routing.
+  go_router: ^16.2.0
+  # Backend (Supabase) — data layer only, demo mode when unconfigured.
+  supabase_flutter: ^2.12.0
+  # Local persistence (M0: settings + last position; Drift tables in M2).
+  shared_preferences: ^2.5.3
+  # Fonts via Google Fonts at runtime, so no binary font files are
+  # committed to the repo (Amiri for the Mushaf/logo, Cairo for the UI).
+  google_fonts: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/images/
