@@ -37,4 +37,13 @@ abstract final class AppColors {
   static const Color disabled = Color(0xFFC9C2B0);
 
   static const Color error = Color(0xFFB3261E);
+
+  /// Backgrounds for the 5 built-in default avatars (sign-up picker).
+  static const List<Color> avatarBackgrounds = [
+    primary,
+    primaryLight,
+    gold,
+    goldLight,
+    ayahCircle,
+  ];
 }

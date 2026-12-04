@@ -1,6 +1,13 @@
 /// Small date helpers (streak calculation in M5, etc.).
 /// Kept in core so every feature uses the same day boundary.
 abstract final class AppDateUtils {
+  /// Formats a time of day as 24-hour "HH:mm", e.g. "05:12".
+  static String formatTimeOfDay(DateTime time) {
+    final hour = time.hour.toString().padLeft(2, '0');
+    final minute = time.minute.toString().padLeft(2, '0');
+    return '$hour:$minute';
+  }
+
   /// True when two dates fall on the same calendar day.
   static bool isSameDay(DateTime a, DateTime b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
