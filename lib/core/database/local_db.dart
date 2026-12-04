@@ -12,6 +12,14 @@ class LocalDatabase {
   static const String _lastPageKey = 'last_page';
   static const String _onboardingSeenKey = 'onboarding_seen';
 
+  // Demo-mode auth profile (M1). Used only while no Supabase project
+  // is configured: the account lives on this device only.
+  static const String _demoUserIdKey = 'demo_user_id';
+  static const String _demoUserNameKey = 'demo_user_name';
+  static const String _demoUserEmailKey = 'demo_user_email';
+  static const String _demoUserAvatarKey = 'demo_user_avatar';
+  static const String _demoUserPhotoKey = 'demo_user_photo';
+
   SharedPreferences? _prefs;
 
   Future<void> init() async {
@@ -39,5 +47,49 @@ class LocalDatabase {
     await _prefs?.setInt(_lastSurahKey, surah);
     await _prefs?.setInt(_lastAyahKey, ayah);
     await _prefs?.setInt(_lastPageKey, page);
+  }
+
+  /// Demo-mode auth profile. Returns null when nobody is signed in
+  /// in demo mode. The photo path (if any) is a local file path;
+  /// uploading it to the cloud happens in a later stage.
+  ({String id, String name, String email, int avatarIndex, String? photoPath})?
+  get demoUser {
+    final id = _prefs?.getString(_demoUserIdKey);
+    final name = _prefs?.getString(_demoUserNameKey);
+    final email = _prefs?.getString(_demoUserEmailKey);
+    if (id == null || name == null || email == null) return null;
+    return (
+      id: id,
+      name: name,
+      email: email,
+      avatarIndex: _prefs?.getInt(_demoUserAvatarKey) ?? 0,
+      photoPath: _prefs?.getString(_demoUserPhotoKey),
+    );
+  }
+
+  Future<void> saveDemoUser({
+    required String id,
+    required String name,
+    required String email,
+    required int avatarIndex,
+    String? photoPath,
+  }) async {
+    await _prefs?.setString(_demoUserIdKey, id);
+    await _prefs?.setString(_demoUserNameKey, name);
+    await _prefs?.setString(_demoUserEmailKey, email);
+    await _prefs?.setInt(_demoUserAvatarKey, avatarIndex);
+    if (photoPath == null) {
+      await _prefs?.remove(_demoUserPhotoKey);
+    } else {
+      await _prefs?.setString(_demoUserPhotoKey, photoPath);
+    }
+  }
+
+  Future<void> clearDemoUser() async {
+    await _prefs?.remove(_demoUserIdKey);
+    await _prefs?.remove(_demoUserNameKey);
+    await _prefs?.remove(_demoUserEmailKey);
+    await _prefs?.remove(_demoUserAvatarKey);
+    await _prefs?.remove(_demoUserPhotoKey);
   }
 }

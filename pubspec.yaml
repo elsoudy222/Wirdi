@@ -27,6 +27,10 @@ dependencies:
   # Fonts via Google Fonts at runtime, so no binary font files are
   # committed to the repo (Amiri for the Mushaf/logo, Cairo for the UI).
   google_fonts: ^6.3.2
+  adhan: ^2.0.0+1
+  hijri: ^3.0.1
+  image_picker: ^1.2.4
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:
