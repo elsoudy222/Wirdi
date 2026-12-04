@@ -245,6 +245,12 @@ class _MushafViewState extends State<_MushafView> {
   }
 
   // ورقة التفسير: تُفتح عند وصول نص التفسير (أو خطئه) للحالة.
+  //
+  // تنبيه: الـ bottom sheet مسار (route) جديد، فسياقه ليس ابنًا
+  // لـ BlocProvider<MushafCubit> في هذه الصفحة — لذلك نمرّر
+  // الـ Cubit نفسه عبر BlocProvider.value داخل الـ sheet، وإلا
+  // رمى BlocBuilder داخله «Could not find the correct
+  // Provider<MushafCubit>» (خطأ ظهر عند المستخدم في 2026-12-04).
   void _maybeShowTafsir(MushafLoaded state) {
     final key = state.tafsirSurah == null
         ? null
@@ -252,56 +258,60 @@ class _MushafViewState extends State<_MushafView> {
     if (key == null || key == _shownTafsirKey) return;
     _shownTafsirKey = key;
     final surahName = state.surahNames[state.tafsirSurah] ?? '';
+    final cubit = context.read<MushafCubit>();
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (sheetContext) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.6,
-        builder: (_, scrollController) => Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${AppStrings.tafsirTitle} — سورة $surahName، آية ${state.tafsirAyah}',
-                style: AppTextStyles.headline,
-              ),
-              Text(
-                AppStrings.tafsirMuyassar,
-                style: AppTextStyles.bodyMuted,
-              ),
-              const SizedBox(height: 12),
-              Expanded(
-                child: BlocBuilder<MushafCubit, MushafState>(
-                  builder: (context, tafsirState) {
-                    if (tafsirState is! MushafLoaded) {
-                      return const SizedBox.shrink();
-                    }
-                    if (tafsirState.tafsirLoading) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
+      builder: (sheetContext) => BlocProvider.value(
+        value: cubit,
+        child: DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.6,
+          builder: (_, scrollController) => Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${AppStrings.tafsirTitle} — سورة $surahName، آية ${state.tafsirAyah}',
+                  style: AppTextStyles.headline,
+                ),
+                Text(
+                  AppStrings.tafsirMuyassar,
+                  style: AppTextStyles.bodyMuted,
+                ),
+                const SizedBox(height: 12),
+                Expanded(
+                  child: BlocBuilder<MushafCubit, MushafState>(
+                    builder: (context, tafsirState) {
+                      if (tafsirState is! MushafLoaded) {
+                        return const SizedBox.shrink();
+                      }
+                      if (tafsirState.tafsirLoading) {
+                        return const Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.primary,
+                          ),
+                        );
+                      }
+                      if (tafsirState.tafsirError != null) {
+                        return Text(
+                          tafsirState.tafsirError!,
+                          style: AppTextStyles.body,
+                        );
+                      }
+                      return SingleChildScrollView(
+                        controller: scrollController,
+                        child: Text(
+                          tafsirState.tafsirText ?? '',
+                          style: AppTextStyles.body.copyWith(height: 1.9),
                         ),
                       );
-                    }
-                    if (tafsirState.tafsirError != null) {
-                      return Text(
-                        tafsirState.tafsirError!,
-                        style: AppTextStyles.body,
-                      );
-                    }
-                    return SingleChildScrollView(
-                      controller: scrollController,
-                      child: Text(
-                        tafsirState.tafsirText ?? '',
-                        style: AppTextStyles.body.copyWith(height: 1.9),
-                      ),
-                    );
-                  },
+                    },
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
