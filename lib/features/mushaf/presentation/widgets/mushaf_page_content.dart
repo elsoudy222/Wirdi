@@ -122,6 +122,9 @@ class _MushafPageContentState extends State<MushafPageContent> {
         child: Column(
           children: [
             // رأس الصفحة: الجزء يمينًا واسم السورة يسارًا (RTL).
+            // اسم السورة داخل Flexible مع ellipsis حتى لا يتجاوز
+            // الصف (RenderFlex overflow) على الشاشات الضيقة أو
+            // مع تكبير خط النظام.
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -129,9 +132,12 @@ class _MushafPageContentState extends State<MushafPageContent> {
                   'الجزء ${_arabicDigits(state.info.juz)}',
                   style: AppTextStyles.bodyMuted,
                 ),
-                Text(
-                  'سورة ${state.surahNames[state.ayahs.first.surah] ?? ''}',
-                  style: AppTextStyles.title,
+                Flexible(
+                  child: Text(
+                    'سورة ${state.surahNames[state.ayahs.first.surah] ?? ''}',
+                    style: AppTextStyles.title,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ],
             ),
