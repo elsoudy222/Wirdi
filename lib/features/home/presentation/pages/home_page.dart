@@ -1,132 +1,86 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/routes/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../../../core/widgets/primary_button.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/wirdi_logo.dart';
+import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../auth/presentation/cubit/auth_state.dart';
+import '../../../prayer/presentation/cubit/prayer_cubit.dart';
+import '../../../prayer/presentation/cubit/prayer_state.dart';
+import '../../../prayer/presentation/widgets/prayer_times_card.dart';
+import '../widgets/current_wird_card.dart';
 
-/// Home placeholder (M0), following the approved design:
-/// prayer-times section at the very top, then the current-wird card.
-/// Times and progress below are placeholders — M1/M2 replace them
-/// with the adhan calculation and the real Wird repository.
+/// Home (M1): prayer-times section at the very top (live data from
+/// [PrayerCubit]), then the current-wird card (M0 design, kept).
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  // Placeholder prayer times (M1: replace with Prayer feature data).
-  static const List<({String name, String time})> _prayerTimes = [
-    (name: 'الفجر', time: '05:12'),
-    (name: 'الشروق', time: '06:40'),
-    (name: 'الظهر', time: '11:58'),
-    (name: 'العصر', time: '15:02'),
-    (name: 'المغرب', time: '17:28'),
-    (name: 'العشاء', time: '18:48'),
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const WirdiLogo(small: true)),
+      appBar: AppBar(
+        title: const WirdiLogo(small: true),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.mosque),
+            tooltip: AppStrings.prayerTimes,
+            onPressed: () => context.push(AppRouter.prayer),
+          ),
+          IconButton(
+            icon: const Icon(Icons.person),
+            tooltip: AppStrings.profileTitle,
+            onPressed: () {
+              final state = context.read<AuthCubit>().state;
+              context.push(
+                state is AuthAuthenticated ? AppRouter.profile : AppRouter.auth,
+              );
+            },
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const SectionHeader(title: AppStrings.prayerTimes),
           const SizedBox(height: 8),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${AppStrings.nextPrayer}: العصر',
-                    style: AppTextStyles.title,
+          BlocBuilder<PrayerCubit, PrayerState>(
+            builder: (context, state) {
+              if (state is PrayerLoaded) {
+                return PrayerTimesCard(
+                  today: state.today,
+                  nextPrayer: state.nextPrayer,
+                  nextPrayerTime: state.nextPrayerTime,
+                  remaining: state.remaining,
+                  onViewAll: () => context.push(AppRouter.prayer),
+                );
+              }
+              if (state is PrayerError) {
+                return Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(state.message, style: AppTextStyles.body),
                   ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'متبقي عليها 1:24 — الأوقات أدناه تجريبية في M0',
-                    style: TextStyle(color: AppColors.textMuted),
+                );
+              }
+              return const Card(
+                child: Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primary,
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: _prayerTimes
-                        .map(
-                          (p) => Chip(
-                            label: Text('${p.name} ${p.time}'),
-                            backgroundColor: AppColors.cream,
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ],
-              ),
-            ),
+                ),
+              );
+            },
           ),
           const SizedBox(height: 24),
-          const SectionHeader(title: AppStrings.currentWird),
-          const SizedBox(height: 8),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'من سورة الفاتحة — آية 1، صفحة 1',
-                    style: AppTextStyles.body,
-                  ),
-                  Text(
-                    'إلى سورة البقرة — آية 141، صفحة 21',
-                    style: AppTextStyles.body,
-                  ),
-                  const SizedBox(height: 12),
-                  const LinearProgressIndicator(
-                    value: 0.7,
-                    backgroundColor: AppColors.cream,
-                    color: AppColors.primary,
-                    minHeight: 8,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'وصلت لصفحة 15 من 21 — 70%',
-                    style: AppTextStyles.bodyMuted,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${AppStrings.lastPosition}: سورة البقرة — آية 95، صفحة 15',
-                    style: AppTextStyles.bodyMuted,
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: PrimaryButton(
-                          label: AppStrings.continueReading,
-                          onPressed: () {},
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: PrimaryButton(
-                          label: AppStrings.finishedReading,
-                          enabled: false,
-                          onPressed: null,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    AppStrings.placeholderNote,
-                    style: AppTextStyles.caption,
-                  ),
-                ],
-              ),
-            ),
-          ),
+          const CurrentWirdCard(),
         ],
       ),
     );
