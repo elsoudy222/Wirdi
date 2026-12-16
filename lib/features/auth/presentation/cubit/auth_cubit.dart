@@ -61,7 +61,9 @@ class AuthCubit extends Cubit<AuthState> {
     String? photoPath,
   }) async {
     final error =
-        validateName(name) ?? validateEmail(email) ?? validatePassword(password);
+        validateName(name) ??
+        validateEmail(email) ??
+        validatePassword(password);
     if (error != null) {
       emit(AuthError(error));
       return;

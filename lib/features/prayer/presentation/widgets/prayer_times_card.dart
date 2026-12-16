@@ -43,7 +43,11 @@ class PrayerTimesCard extends StatelessWidget {
             Text(
               '${AppStrings.remainingPrefix} '
               '${DayPrayerTimes.formatRemaining(remaining)}',
-              style: AppTextStyles.body.copyWith(color: AppColors.primary),
+              style: AppTextStyles.body.copyWith(
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? AppColors.goldLight
+                    : AppColors.primary,
+              ),
             ),
             const SizedBox(height: 4),
             Text(
@@ -58,8 +62,7 @@ class PrayerTimesCard extends StatelessWidget {
               runSpacing: 8,
               children: today.allTimes.map((prayer) {
                 final isNext =
-                    prayer.name == nextPrayer &&
-                    prayer.time == nextPrayerTime;
+                    prayer.name == nextPrayer && prayer.time == nextPrayerTime;
                 return Chip(
                   label: Text(
                     '${prayer.name.arabicName} '
@@ -67,9 +70,15 @@ class PrayerTimesCard extends StatelessWidget {
                   ),
                   backgroundColor: isNext
                       ? AppColors.goldLight
+                      : Theme.of(context).brightness == Brightness.dark
+                      ? AppColors.darkSurfaceLight
                       : AppColors.cream,
                   labelStyle: AppTextStyles.body.copyWith(
-                    color: isNext ? AppColors.primary : AppColors.textDark,
+                    color: isNext
+                        ? AppColors.primary
+                        : Theme.of(context).brightness == Brightness.dark
+                        ? AppColors.textOnDark
+                        : AppColors.textDark,
                     fontWeight: isNext ? FontWeight.w700 : FontWeight.w400,
                   ),
                 );

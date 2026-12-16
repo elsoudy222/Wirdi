@@ -15,7 +15,7 @@ abstract final class AppColors {
   /// Soft gold, for borders and secondary highlights.
   static const Color goldLight = Color(0xFFE3C766);
 
-  /// Cream — main background of the app (light theme only for now).
+  /// Cream — main background of the app (light theme).
   static const Color cream = Color(0xFFFAF6EC);
 
   /// Mushaf page cream, a touch warmer than the app background.
@@ -37,6 +37,26 @@ abstract final class AppColors {
   static const Color disabled = Color(0xFFC9C2B0);
 
   static const Color error = Color(0xFFB3261E);
+
+  // ---- الوضع الداكن (M3): نفس هوية وردي، أخضر غامق وذهبي وكريمي ----
+
+  /// خلفية الوضع الداكن: أخضر شديد الغمق من عائلة اللون الأساسي.
+  static const Color darkBackground = Color(0xFF081F19);
+
+  /// أسطح البطاقات في الوضع الداكن.
+  static const Color darkSurface = Color(0xFF113128);
+
+  /// سطح أفتح قليلًا للعناصر المميزة في الوضع الداكن.
+  static const Color darkSurfaceLight = Color(0xFF1A4234);
+
+  /// صفحة المصحف في الوضع الداكن (أخضر غامق مريح للعين ليلًا).
+  static const Color darkMushaf = Color(0xFF0D2A21);
+
+  /// النص الأساسي على الخلفيات الداكنة.
+  static const Color textOnDark = Color(0xFFF3EDDA);
+
+  /// النص الثانوي على الخلفيات الداكنة.
+  static const Color textMutedOnDark = Color(0xFFA8BCAE);
 
   /// Backgrounds for the 5 built-in default avatars (sign-up picker).
   static const List<Color> avatarBackgrounds = [

@@ -27,10 +27,9 @@ class WirdLocalDataSource {
   }
 
   Future<WirdSettings> getSettings() async {
-    final row =
-        await (_db.select(_db.wirdSettings)
-              ..where((s) => s.id.equals(_settingsId)))
-            .getSingleOrNull();
+    final row = await (_db.select(
+      _db.wirdSettings,
+    )..where((s) => s.id.equals(_settingsId))).getSingleOrNull();
     if (row == null) return const WirdSettings();
     return WirdSettings(
       mode: WirdModeMath.fromString(row.mode),
@@ -53,10 +52,9 @@ class WirdLocalDataSource {
   }
 
   Future<WirdProgress?> getProgress(String day) async {
-    final row =
-        await (_db.select(_db.wirdProgress)
-              ..where((p) => p.day.equals(day)))
-            .getSingleOrNull();
+    final row = await (_db.select(
+      _db.wirdProgress,
+    )..where((p) => p.day.equals(day))).getSingleOrNull();
     return row == null ? null : WirdProgress.fromRow(row);
   }
 
@@ -89,10 +87,9 @@ class WirdLocalDataSource {
   }
 
   Future<int> getCompletedCount() async {
-    final rows =
-        await (_db.select(_db.wirdProgress)
-              ..where((p) => p.completed.equals(true)))
-            .get();
+    final rows = await (_db.select(
+      _db.wirdProgress,
+    )..where((p) => p.completed.equals(true))).get();
     return rows.length;
   }
 
@@ -102,9 +99,9 @@ class WirdLocalDataSource {
     final day = dayKey(date ?? DateTime.now());
     final progress = await getProgress(day);
     if (progress != null && !progress.completed) {
-      await (_db.delete(_db.wirdProgress)
-            ..where((p) => p.day.equals(day)))
-          .go();
+      await (_db.delete(
+        _db.wirdProgress,
+      )..where((p) => p.day.equals(day))).go();
     }
   }
 
@@ -175,12 +172,7 @@ class WirdLocalDataSource {
     final isFurther =
         page > progress.lastPageReached ||
         (page == progress.lastPageReached &&
-            _isAyahFurther(
-              surah,
-              ayah,
-              progress.lastSurah,
-              progress.lastAyah,
-            ));
+            _isAyahFurther(surah, ayah, progress.lastSurah, progress.lastAyah));
     if (!isFurther) return progress;
     final updated = progress.copyWith(
       lastPageReached: page,
@@ -192,21 +184,16 @@ class WirdLocalDataSource {
   }
 
   // هل الآية (surah, ayah) أبعد في المصحف من (refSurah, refAyah)؟
-  static bool _isAyahFurther(
-    int surah,
-    int ayah,
-    int refSurah,
-    int refAyah,
-  ) {
+  static bool _isAyahFurther(int surah, int ayah, int refSurah, int refAyah) {
     if (surah > refSurah) return true;
     if (surah == refSurah && ayah > refAyah) return true;
     return false;
   }
 
   Future<MushafPageRow?> _pageInfo(int page) async {
-    return (_db.select(_db.mushafPages)
-          ..where((p) => p.page.equals(page)))
-        .getSingleOrNull();
+    return (_db.select(
+      _db.mushafPages,
+    )..where((p) => p.page.equals(page))).getSingleOrNull();
   }
 
   Future<Map<int, String>> _surahNames() async {

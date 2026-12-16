@@ -53,8 +53,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final bool isLast = _page == _pages.length - 1;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.cream,
-        foregroundColor: AppColors.primary,
+        // يتبع الثيم (فاتح/داكن) بدل لون ثابت.
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        foregroundColor: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.textOnDark
+            : AppColors.primary,
         title: const WirdiLogo(small: true),
         actions: [
           TextButton(

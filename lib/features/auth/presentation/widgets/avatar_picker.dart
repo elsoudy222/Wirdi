@@ -36,10 +36,7 @@ class AvatarPicker extends StatelessWidget {
       children: [
         Text(AppStrings.chooseAvatar, style: AppTextStyles.title),
         const SizedBox(height: 4),
-        Text(
-          AppStrings.photoOptional,
-          style: AppTextStyles.bodyMuted,
-        ),
+        Text(AppStrings.photoOptional, style: AppTextStyles.bodyMuted),
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -107,7 +104,9 @@ class _UploadCircle extends StatelessWidget {
       height: 64,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.cream,
+        color: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.darkSurfaceLight
+            : AppColors.cream,
         border: Border.all(color: AppColors.disabled, width: 2),
       ),
       child: IconButton(

@@ -25,10 +25,7 @@ class DemoModeBanner extends StatelessWidget {
           const Icon(Icons.info_outline, color: AppColors.primary),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              AppStrings.demoModeBanner,
-              style: AppTextStyles.body,
-            ),
+            child: Text(AppStrings.demoModeBanner, style: AppTextStyles.body),
           ),
         ],
       ),

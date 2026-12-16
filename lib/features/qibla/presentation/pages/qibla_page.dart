@@ -24,7 +24,11 @@ class QiblaPage extends StatelessWidget {
             child: SizedBox(
               width: 240,
               height: 240,
-              child: CustomPaint(painter: _CompassRosePainter()),
+              child: CustomPaint(
+                painter: _CompassRosePainter(
+                  isDark: Theme.of(context).brightness == Brightness.dark,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 32),
@@ -43,13 +47,19 @@ class QiblaPage extends StatelessWidget {
 /// Arabic) and a fixed needle. Placeholder only — it does not point
 /// at the Qibla.
 class _CompassRosePainter extends CustomPainter {
+  _CompassRosePainter({required this.isDark});
+
+  final bool isDark;
+
+  Color get _ink => isDark ? AppColors.goldLight : AppColors.primary;
+
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2;
 
     final ringPaint = Paint()
-      ..color = AppColors.primary
+      ..color = _ink
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
     canvas.drawCircle(center, radius - 2, ringPaint);
@@ -64,15 +74,20 @@ class _CompassRosePainter extends CustomPainter {
       ..close();
     canvas.drawPath(needle, needlePaint);
 
-    final dotPaint = Paint()..color = AppColors.primary;
+    final dotPaint = Paint()..color = _ink;
     canvas.drawCircle(center, 6, dotPaint);
 
-    final labels = {'ش': Offset(center.dx, 12), 'ج': Offset(center.dx, size.height - 28), 'ق': Offset(12, center.dy - 8), 'غ': Offset(size.width - 28, center.dy - 8)};
+    final labels = {
+      'ش': Offset(center.dx, 12),
+      'ج': Offset(center.dx, size.height - 28),
+      'ق': Offset(12, center.dy - 8),
+      'غ': Offset(size.width - 28, center.dy - 8),
+    };
     for (final entry in labels.entries) {
       final painter = TextPainter(
         text: TextSpan(
           text: entry.key,
-          style: AppTextStyles.title.copyWith(color: AppColors.primary),
+          style: AppTextStyles.title.copyWith(color: _ink),
         ),
         textDirection: TextDirection.rtl,
       )..layout();
@@ -84,5 +99,6 @@ class _CompassRosePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _CompassRosePainter oldDelegate) =>
+      oldDelegate.isDark != isDark;
 }

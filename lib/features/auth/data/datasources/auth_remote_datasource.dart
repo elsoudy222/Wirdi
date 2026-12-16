@@ -41,7 +41,9 @@ class AuthRemoteDataSource {
       }
       return _toProfile(user);
     } on AuthException {
-      throw const AuthFailure('تعذر إنشاء الحساب — تحقق من البيانات وحاول مرة أخرى.');
+      throw const AuthFailure(
+        'تعذر إنشاء الحساب — تحقق من البيانات وحاول مرة أخرى.',
+      );
     }
   }
 
@@ -60,7 +62,9 @@ class AuthRemoteDataSource {
       }
       return _toProfile(user);
     } on AuthException {
-      throw const AuthFailure('تعذر تسجيل الدخول — تحقق من البريد وكلمة المرور.');
+      throw const AuthFailure(
+        'تعذر تسجيل الدخول — تحقق من البريد وكلمة المرور.',
+      );
     }
   }
 

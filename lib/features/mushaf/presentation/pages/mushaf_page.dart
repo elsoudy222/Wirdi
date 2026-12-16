@@ -9,6 +9,8 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/routes/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../daily/data/models/daily_checklist.dart';
+import '../../../daily/presentation/cubit/daily_cubit.dart';
 import '../../../wird/presentation/cubit/wird_cubit.dart';
 import '../../data/models/ayah.dart';
 import '../../data/models/surah_info.dart';
@@ -143,9 +145,9 @@ class _MushafViewState extends State<_MushafView> {
       case 'copy':
         await Clipboard.setData(ClipboardData(text: ayah.text));
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text(AppStrings.ayahCopied)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text(AppStrings.ayahCopied)));
         }
       case 'favourite':
         await cubit.toggleFavourite(ayah);
@@ -170,9 +172,9 @@ class _MushafViewState extends State<_MushafView> {
       case 'repeat_ayah':
         await cubit.setRepeatAyah(ayah);
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text(AppStrings.repeatSet)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text(AppStrings.repeatSet)));
         }
       case 'repeat_range':
         // النطاق: من هذه الآية إلى آخر آية في الصفحة الحالية.
@@ -180,9 +182,9 @@ class _MushafViewState extends State<_MushafView> {
         if (current is MushafLoaded) {
           await cubit.setRepeatRange(ayah, current.lastAyah);
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text(AppStrings.repeatSet)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text(AppStrings.repeatSet)));
           }
         }
     }
@@ -276,10 +278,7 @@ class _MushafViewState extends State<_MushafView> {
                   '${AppStrings.tafsirTitle} — سورة $surahName، آية ${state.tafsirAyah}',
                   style: AppTextStyles.headline,
                 ),
-                Text(
-                  AppStrings.tafsirMuyassar,
-                  style: AppTextStyles.bodyMuted,
-                ),
+                Text(AppStrings.tafsirMuyassar, style: AppTextStyles.bodyMuted),
                 const SizedBox(height: 12),
                 Expanded(
                   child: BlocBuilder<MushafCubit, MushafState>(
@@ -329,15 +328,11 @@ class _MushafViewState extends State<_MushafView> {
         actions: [
           BlocBuilder<MushafCubit, MushafState>(
             builder: (context, state) {
-              final bookmarked =
-                  state is MushafLoaded && state.isBookmarked;
+              final bookmarked = state is MushafLoaded && state.isBookmarked;
               return IconButton(
-                icon: Icon(
-                  bookmarked ? Icons.bookmark : Icons.bookmark_border,
-                ),
+                icon: Icon(bookmarked ? Icons.bookmark : Icons.bookmark_border),
                 tooltip: AppStrings.bookmarksTitle,
-                onPressed: () =>
-                    context.read<MushafCubit>().toggleBookmark(),
+                onPressed: () => context.read<MushafCubit>().toggleBookmark(),
               );
             },
           ),
@@ -364,6 +359,14 @@ class _MushafViewState extends State<_MushafView> {
                 ayah: state.lastAyah.number,
                 page: state.page,
               );
+              // M3: قراءة صفحة تعلّم بندها في قائمة «وردك اليوم».
+              // محمي لأن الشاشة قد تُعرض مستقلة في الاختبارات
+              // دون DailyCubit.
+              try {
+                context.read<DailyCubit>().markChecklistItem(
+                  DailyChecklistItem.readPage,
+                );
+              } catch (_) {}
             }
             _maybeShowTafsir(state);
           }
@@ -434,7 +437,11 @@ class _MushafViewState extends State<_MushafView> {
                       // PageView يعرض الصفحة الحالية فقط من الحالة؛
                       // الصفحات المجاورة تُحمَّل عند التمرير إليها.
                       if (index + 1 != loaded.page) {
-                        return Container(color: AppColors.mushafCream);
+                        return Container(
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? AppColors.darkMushaf
+                              : AppColors.mushafCream,
+                        );
                       }
                       return MushafPageContent(
                         state: loaded,

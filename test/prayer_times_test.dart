@@ -112,10 +112,7 @@ void main() {
 
     setUp(() {
       local = PrayerLocalDataSource();
-      repository = PrayerRepositoryImpl(
-        local,
-        PrayerRemoteDataSource(),
-      );
+      repository = PrayerRepositoryImpl(local, PrayerRemoteDataSource());
     });
 
     test('getNextPrayer an hour before Dhuhr is Dhuhr', () async {
@@ -126,13 +123,16 @@ void main() {
       expect(next.time, times.dhuhr);
     });
 
-    test('getNextPrayer an hour after Isha rolls over to tomorrow Fajr', () async {
-      final times = local.getPrayerTimes(DateTime(2026, 12, 4));
-      final tomorrow = local.getPrayerTimes(DateTime(2026, 12, 5));
-      final now = times.isha.add(const Duration(hours: 1));
-      final next = await repository.getNextPrayer(now);
-      expect(next.name, PrayerName.fajr);
-      expect(next.time, tomorrow.fajr);
-    });
+    test(
+      'getNextPrayer an hour after Isha rolls over to tomorrow Fajr',
+      () async {
+        final times = local.getPrayerTimes(DateTime(2026, 12, 4));
+        final tomorrow = local.getPrayerTimes(DateTime(2026, 12, 5));
+        final now = times.isha.add(const Duration(hours: 1));
+        final next = await repository.getNextPrayer(now);
+        expect(next.name, PrayerName.fajr);
+        expect(next.time, tomorrow.fajr);
+      },
+    );
   });
 }

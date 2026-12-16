@@ -18,18 +18,16 @@ class WirdRemoteDataSource {
     required String userId,
     required WirdProgress progress,
   }) async {
-    await _supabase.client
-        .from('wird_progress')
-        .upsert({
-          'user_id': userId,
-          'day': progress.day,
-          'from_page': progress.fromPage,
-          'to_page': progress.toPage,
-          'last_page_reached': progress.lastPageReached,
-          'last_surah': progress.lastSurah,
-          'last_ayah': progress.lastAyah,
-          'completed': progress.completed,
-          'completed_at': progress.completedAt?.toIso8601String(),
-        }, onConflict: 'user_id,day');
+    await _supabase.client.from('wird_progress').upsert({
+      'user_id': userId,
+      'day': progress.day,
+      'from_page': progress.fromPage,
+      'to_page': progress.toPage,
+      'last_page_reached': progress.lastPageReached,
+      'last_surah': progress.lastSurah,
+      'last_ayah': progress.lastAyah,
+      'completed': progress.completed,
+      'completed_at': progress.completedAt?.toIso8601String(),
+    }, onConflict: 'user_id,day');
   }
 }

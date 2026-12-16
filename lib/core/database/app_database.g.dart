@@ -2609,24 +2609,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
 }
 
-typedef $$AyahsTableCreateCompanionBuilder =
-    AyahsCompanion Function({
-      required int surah,
-      required int ayah,
-      required int page,
-      required int juz,
-      required String ayahText,
-      Value<int> rowid,
-    });
-typedef $$AyahsTableUpdateCompanionBuilder =
-    AyahsCompanion Function({
-      Value<int> surah,
-      Value<int> ayah,
-      Value<int> page,
-      Value<int> juz,
-      Value<String> ayahText,
-      Value<int> rowid,
-    });
+typedef $$AyahsTableCreateCompanionBuilder = AyahsCompanion Function({
+  required int surah,
+  required int ayah,
+  required int page,
+  required int juz,
+  required String ayahText,
+  Value<int> rowid,
+});
+typedef $$AyahsTableUpdateCompanionBuilder = AyahsCompanion Function({
+  Value<int> surah,
+  Value<int> ayah,
+  Value<int> page,
+  Value<int> juz,
+  Value<String> ayahText,
+  Value<int> rowid,
+});
 
 class $$AyahsTableFilterComposer extends Composer<_$AppDatabase, $AyahsTable> {
   $$AyahsTableFilterComposer({
@@ -2802,20 +2800,18 @@ typedef $$AyahsTableProcessedTableManager =
       AyahRow,
       PrefetchHooks Function()
     >;
-typedef $$SurahsTableCreateCompanionBuilder =
-    SurahsCompanion Function({
-      Value<int> number,
-      required String name,
-      required int ayahCount,
-      required int startPage,
-    });
-typedef $$SurahsTableUpdateCompanionBuilder =
-    SurahsCompanion Function({
-      Value<int> number,
-      Value<String> name,
-      Value<int> ayahCount,
-      Value<int> startPage,
-    });
+typedef $$SurahsTableCreateCompanionBuilder = SurahsCompanion Function({
+  Value<int> number,
+  required String name,
+  required int ayahCount,
+  required int startPage,
+});
+typedef $$SurahsTableUpdateCompanionBuilder = SurahsCompanion Function({
+  Value<int> number,
+  Value<String> name,
+  Value<int> ayahCount,
+  Value<int> startPage,
+});
 
 class $$SurahsTableFilterComposer
     extends Composer<_$AppDatabase, $SurahsTable> {
@@ -3186,10 +3182,14 @@ typedef $$MushafPagesTableProcessedTableManager =
       MushafPageRow,
       PrefetchHooks Function()
     >;
-typedef $$BookmarksTableCreateCompanionBuilder =
-    BookmarksCompanion Function({Value<int> page, required DateTime createdAt});
-typedef $$BookmarksTableUpdateCompanionBuilder =
-    BookmarksCompanion Function({Value<int> page, Value<DateTime> createdAt});
+typedef $$BookmarksTableCreateCompanionBuilder = BookmarksCompanion Function({
+  Value<int> page,
+  required DateTime createdAt,
+});
+typedef $$BookmarksTableUpdateCompanionBuilder = BookmarksCompanion Function({
+  Value<int> page,
+  Value<DateTime> createdAt,
+});
 
 class $$BookmarksTableFilterComposer
     extends Composer<_$AppDatabase, $BookmarksTable> {
@@ -3276,16 +3276,14 @@ class $$BookmarksTableTableManager
               $$BookmarksTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$BookmarksTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> page = const Value.absent(),
-                Value<DateTime> createdAt = const Value.absent(),
-              }) => BookmarksCompanion(page: page, createdAt: createdAt),
-          createCompanionCallback:
-              ({
-                Value<int> page = const Value.absent(),
-                required DateTime createdAt,
-              }) => BookmarksCompanion.insert(page: page, createdAt: createdAt),
+          updateCompanionCallback: ({
+            Value<int> page = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+          }) => BookmarksCompanion(page: page, createdAt: createdAt),
+          createCompanionCallback: ({
+            Value<int> page = const Value.absent(),
+            required DateTime createdAt,
+          }) => BookmarksCompanion.insert(page: page, createdAt: createdAt),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
               .toList(),
@@ -3311,18 +3309,16 @@ typedef $$BookmarksTableProcessedTableManager =
       BookmarkRow,
       PrefetchHooks Function()
     >;
-typedef $$FavouritesTableCreateCompanionBuilder =
-    FavouritesCompanion Function({
-      required int surah,
-      required int ayah,
-      Value<int> rowid,
-    });
-typedef $$FavouritesTableUpdateCompanionBuilder =
-    FavouritesCompanion Function({
-      Value<int> surah,
-      Value<int> ayah,
-      Value<int> rowid,
-    });
+typedef $$FavouritesTableCreateCompanionBuilder = FavouritesCompanion Function({
+  required int surah,
+  required int ayah,
+  Value<int> rowid,
+});
+typedef $$FavouritesTableUpdateCompanionBuilder = FavouritesCompanion Function({
+  Value<int> surah,
+  Value<int> ayah,
+  Value<int> rowid,
+});
 
 class $$FavouritesTableFilterComposer
     extends Composer<_$AppDatabase, $FavouritesTable> {
@@ -3409,12 +3405,11 @@ class $$FavouritesTableTableManager
               $$FavouritesTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$FavouritesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> surah = const Value.absent(),
-                Value<int> ayah = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => FavouritesCompanion(surah: surah, ayah: ayah, rowid: rowid),
+          updateCompanionCallback: ({
+            Value<int> surah = const Value.absent(),
+            Value<int> ayah = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => FavouritesCompanion(surah: surah, ayah: ayah, rowid: rowid),
           createCompanionCallback:
               ({
                 required int surah,
@@ -3450,22 +3445,20 @@ typedef $$FavouritesTableProcessedTableManager =
       FavouriteRow,
       PrefetchHooks Function()
     >;
-typedef $$TafsirsTableCreateCompanionBuilder =
-    TafsirsCompanion Function({
-      required int surah,
-      required int ayah,
-      required String tafsirText,
-      required DateTime cachedAt,
-      Value<int> rowid,
-    });
-typedef $$TafsirsTableUpdateCompanionBuilder =
-    TafsirsCompanion Function({
-      Value<int> surah,
-      Value<int> ayah,
-      Value<String> tafsirText,
-      Value<DateTime> cachedAt,
-      Value<int> rowid,
-    });
+typedef $$TafsirsTableCreateCompanionBuilder = TafsirsCompanion Function({
+  required int surah,
+  required int ayah,
+  required String tafsirText,
+  required DateTime cachedAt,
+  Value<int> rowid,
+});
+typedef $$TafsirsTableUpdateCompanionBuilder = TafsirsCompanion Function({
+  Value<int> surah,
+  Value<int> ayah,
+  Value<String> tafsirText,
+  Value<DateTime> cachedAt,
+  Value<int> rowid,
+});
 
 class $$TafsirsTableFilterComposer
     extends Composer<_$AppDatabase, $TafsirsTable> {

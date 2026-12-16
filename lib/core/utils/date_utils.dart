@@ -18,4 +18,18 @@ abstract final class AppDateUtils {
     final next = DateTime(a.year, a.month, a.day + 1);
     return isSameDay(next, b);
   }
+
+  /// مفتاح اليوم بصيغة yyyy-MM-dd (للقائمة اليومية والسلسلة).
+  static String dayKey(DateTime date) {
+    final month = date.month.toString().padLeft(2, '0');
+    final day = date.day.toString().padLeft(2, '0');
+    return '${date.year}-$month-$day';
+  }
+
+  /// عدد الأيام منذ بداية التقويم — أساس اختيار المحتوى اليومي
+  /// الحتمي (نفس المحتوى طوال اليوم، ويتبدل كل يوم).
+  static int daysSinceEpoch(DateTime date) {
+    final utc = DateTime.utc(date.year, date.month, date.day);
+    return utc.difference(DateTime.utc(1970)).inDays;
+  }
 }

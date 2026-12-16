@@ -27,19 +27,17 @@ class MushafLocalDataSource {
 
   // معلومات صفحة (أول/آخر آية + الجزء).
   Future<MushafPage?> getPageInfo(int page) async {
-    final row =
-        await (_db.select(_db.mushafPages)
-              ..where((p) => p.page.equals(page)))
-            .getSingleOrNull();
+    final row = await (_db.select(
+      _db.mushafPages,
+    )..where((p) => p.page.equals(page))).getSingleOrNull();
     return row == null ? null : MushafPage.fromRow(row);
   }
 
   // قائمة السور الـ 114 مع صفحة بداية كل سورة.
   Future<List<SurahInfo>> getSurahs() async {
-    final rows =
-        await (_db.select(_db.surahs)
-              ..orderBy([(s) => OrderingTerm.asc(s.number)]))
-            .get();
+    final rows = await (_db.select(
+      _db.surahs,
+    )..orderBy([(s) => OrderingTerm.asc(s.number)])).get();
     return rows.map(SurahInfo.fromRow).toList();
   }
 
@@ -47,9 +45,7 @@ class MushafLocalDataSource {
   Future<Ayah?> getAyah(int surah, int ayah) async {
     final row =
         await (_db.select(_db.ayahs)
-              ..where(
-                (a) => a.surah.equals(surah) & a.ayah.equals(ayah),
-              ))
+              ..where((a) => a.surah.equals(surah) & a.ayah.equals(ayah)))
             .getSingleOrNull();
     return row == null ? null : Ayah.fromRow(row);
   }
@@ -63,18 +59,16 @@ class MushafLocalDataSource {
   // --- الإشارات المرجعية (صفحات) ---
 
   Future<List<int>> getBookmarkPages() async {
-    final rows =
-        await (_db.select(_db.bookmarks)
-              ..orderBy([(b) => OrderingTerm.desc(b.createdAt)]))
-            .get();
+    final rows = await (_db.select(
+      _db.bookmarks,
+    )..orderBy([(b) => OrderingTerm.desc(b.createdAt)])).get();
     return rows.map((row) => row.page).toList();
   }
 
   Future<bool> isBookmarked(int page) async {
-    final row =
-        await (_db.select(_db.bookmarks)
-              ..where((b) => b.page.equals(page)))
-            .getSingleOrNull();
+    final row = await (_db.select(
+      _db.bookmarks,
+    )..where((b) => b.page.equals(page))).getSingleOrNull();
     return row != null;
   }
 
@@ -90,20 +84,17 @@ class MushafLocalDataSource {
   }
 
   Future<void> removeBookmark(int page) async {
-    await (_db.delete(_db.bookmarks)
-          ..where((b) => b.page.equals(page)))
-        .go();
+    await (_db.delete(_db.bookmarks)..where((b) => b.page.equals(page))).go();
   }
 
   // --- المفضلة (آيات) ---
 
   Future<List<Ayah>> getFavourites() async {
     final rows =
-        await (_db.select(_db.favourites)
-              ..orderBy([
-                (f) => OrderingTerm.asc(f.surah),
-                (f) => OrderingTerm.asc(f.ayah),
-              ]))
+        await (_db.select(_db.favourites)..orderBy([
+              (f) => OrderingTerm.asc(f.surah),
+              (f) => OrderingTerm.asc(f.ayah),
+            ]))
             .get();
     final favourites = <Ayah>[];
     for (final row in rows) {
@@ -116,9 +107,7 @@ class MushafLocalDataSource {
   Future<bool> isFavourite(int surah, int ayah) async {
     final row =
         await (_db.select(_db.favourites)
-              ..where(
-                (f) => f.surah.equals(surah) & f.ayah.equals(ayah),
-              ))
+              ..where((f) => f.surah.equals(surah) & f.ayah.equals(ayah)))
             .getSingleOrNull();
     return row != null;
   }
@@ -132,9 +121,9 @@ class MushafLocalDataSource {
   }
 
   Future<void> removeFavourite(int surah, int ayah) async {
-    await (_db.delete(_db.favourites)
-          ..where((f) => f.surah.equals(surah) & f.ayah.equals(ayah)))
-        .go();
+    await (_db.delete(
+      _db.favourites,
+    )..where((f) => f.surah.equals(surah) & f.ayah.equals(ayah))).go();
   }
 
   // --- التفسير المخزّن (cache) ---
@@ -142,9 +131,7 @@ class MushafLocalDataSource {
   Future<String?> getCachedTafsir(int surah, int ayah) async {
     final row =
         await (_db.select(_db.tafsirs)
-              ..where(
-                (t) => t.surah.equals(surah) & t.ayah.equals(ayah),
-              ))
+              ..where((t) => t.surah.equals(surah) & t.ayah.equals(ayah)))
             .getSingleOrNull();
     return row?.tafsirText;
   }

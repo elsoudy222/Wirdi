@@ -99,7 +99,10 @@ class _WirdPageState extends State<WirdPage> {
                       const SizedBox(height: 12),
                       LinearProgressIndicator(
                         value: progress.progressFraction,
-                        backgroundColor: AppColors.cream,
+                        backgroundColor:
+                            Theme.of(context).brightness == Brightness.dark
+                            ? AppColors.darkSurfaceLight
+                            : AppColors.cream,
                         color: AppColors.primary,
                         minHeight: 8,
                       ),
@@ -138,18 +141,15 @@ class _WirdPageState extends State<WirdPage> {
                               enabled: loaded.canComplete,
                               onPressed: loaded.canComplete
                                   ? () {
-                                      context
-                                          .read<WirdCubit>()
-                                          .completeWird();
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
-                                            AppStrings.wirdCompletedToday,
-                                          ),
-                                        ),
-                                      );
+                                      context.read<WirdCubit>().completeWird();
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                AppStrings.wirdCompletedToday,
+                                              ),
+                                            ),
+                                          );
                                     }
                                   : null,
                             ),
@@ -191,7 +191,10 @@ class _WirdPageState extends State<WirdPage> {
                     children: [
                       LinearProgressIndicator(
                         value: today.khatmaFraction,
-                        backgroundColor: AppColors.cream,
+                        backgroundColor:
+                            Theme.of(context).brightness == Brightness.dark
+                            ? AppColors.darkSurfaceLight
+                            : AppColors.cream,
                         color: AppColors.gold,
                         minHeight: 8,
                       ),
@@ -246,6 +249,9 @@ class _WirdPageState extends State<WirdPage> {
                             labelStyle: AppTextStyles.body.copyWith(
                               color: selected
                                   ? Colors.white
+                                  : Theme.of(context).brightness ==
+                                        Brightness.dark
+                                  ? AppColors.textOnDark
                                   : AppColors.textDark,
                             ),
                             onSelected: (_) {
@@ -278,6 +284,9 @@ class _WirdPageState extends State<WirdPage> {
                             labelStyle: AppTextStyles.body.copyWith(
                               color: selected
                                   ? Colors.white
+                                  : Theme.of(context).brightness ==
+                                        Brightness.dark
+                                  ? AppColors.textOnDark
                                   : AppColors.textDark,
                             ),
                             onSelected: (_) {
