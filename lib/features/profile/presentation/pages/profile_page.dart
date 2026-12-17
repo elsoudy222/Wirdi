@@ -30,9 +30,8 @@ class ProfilePage extends StatelessWidget {
             );
             context.go(AppRouter.home);
           } else if (state is AuthError) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(state.message)));
           }
         },
         builder: (context, state) {
@@ -63,10 +62,7 @@ class ProfilePage extends StatelessWidget {
                         height: 96,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.gold,
-                            width: 3,
-                          ),
+                          border: Border.all(color: AppColors.gold, width: 3),
                           image: DecorationImage(
                             image: FileImage(File(profile.photoPath!)),
                             fit: BoxFit.cover,
@@ -78,8 +74,8 @@ class ProfilePage extends StatelessWidget {
                         height: 96,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.avatarBackgrounds[
-                              profile.avatarIndex %
+                          color:
+                              AppColors.avatarBackgrounds[profile.avatarIndex %
                                   AppColors.avatarBackgrounds.length],
                         ),
                         alignment: Alignment.center,

@@ -51,9 +51,8 @@ class _AuthPageState extends State<AuthPage> {
           if (state is AuthAuthenticated) {
             context.go(AppRouter.home);
           } else if (state is AuthError) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(state.message)));
           }
         },
         builder: (context, state) {

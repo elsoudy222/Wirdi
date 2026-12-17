@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/database/local_db.dart';
 import '../../../../core/error/failure.dart';
 import '../models/prayer_times.dart';
 
@@ -13,10 +14,11 @@ import '../models/prayer_times.dart';
 /// the local calculation — so the two sources agree. Times are
 /// returned as "HH:mm" on the requested date.
 class PrayerRemoteDataSource {
-  PrayerRemoteDataSource({http.Client? client})
+  PrayerRemoteDataSource({http.Client? client, this._localDb})
     : _client = client ?? http.Client();
 
   final http.Client _client;
+  final LocalDatabase? _localDb;
 
   static const String _baseUrl = 'https://api.aladhan.com/v1/timings';
 
@@ -57,7 +59,7 @@ class PrayerRemoteDataSource {
       asr: parse('Asr'),
       maghrib: parse('Maghrib'),
       isha: parse('Isha'),
-      hijriDate: hijriDateString(date),
+      hijriDate: hijriDateString(date, adjustDays: _localDb?.hijriAdjust ?? 0),
       source: PrayerTimesSource.remote,
     );
   }

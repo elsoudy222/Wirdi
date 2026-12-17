@@ -10,6 +10,8 @@ import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/wirdi_logo.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../auth/presentation/cubit/auth_state.dart';
+import '../../../daily/presentation/widgets/daily_cards.dart';
+import '../../../daily/presentation/widgets/daily_checklist_card.dart';
 import '../../../prayer/presentation/cubit/prayer_cubit.dart';
 import '../../../prayer/presentation/cubit/prayer_state.dart';
 import '../../../prayer/presentation/widgets/prayer_times_card.dart';
@@ -17,6 +19,8 @@ import '../widgets/current_wird_card.dart';
 
 /// Home (M1): prayer-times section at the very top (live data from
 /// [PrayerCubit]), then the current-wird card (M0 design, kept).
+/// M3 أضافت تحت بطاقة الورد: قائمة «وردك اليوم» مع سلسلة
+/// الالتزام، وبطاقات المحتوى اليومي (آية/حديث/اسم/دعاء/رسالة).
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -71,9 +75,7 @@ class HomePage extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.all(16),
                   child: Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.primary,
-                    ),
+                    child: CircularProgressIndicator(color: AppColors.primary),
                   ),
                 ),
               );
@@ -81,6 +83,10 @@ class HomePage extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           const CurrentWirdCard(),
+          const SizedBox(height: 24),
+          const DailyChecklistCard(),
+          const SizedBox(height: 24),
+          const DailyCards(),
         ],
       ),
     );

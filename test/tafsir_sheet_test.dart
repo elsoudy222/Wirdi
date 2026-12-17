@@ -90,8 +90,7 @@ class FakeMushafRepository implements MushafRepository {
 // WirdCubit يبقى في حالته الأولية فيتخطى حفظ التقدّم.
 class FakeWirdRepository implements WirdRepository {
   @override
-  Future<WirdSettings> getSettings() async =>
-      throw UnimplementedError();
+  Future<WirdSettings> getSettings() async => throw UnimplementedError();
 
   @override
   Future<void> saveSettings(WirdSettings settings) async =>
@@ -108,8 +107,7 @@ class FakeWirdRepository implements WirdRepository {
   }) async => throw UnimplementedError();
 
   @override
-  Future<WirdProgress> completeToday() async =>
-      throw UnimplementedError();
+  Future<WirdProgress> completeToday() async => throw UnimplementedError();
 }
 
 void main() {
@@ -143,15 +141,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('tafsir sheet opens and shows the tafsir text',
-      (tester) async {
+  testWidgets('tafsir sheet opens and shows the tafsir text', (tester) async {
     await pumpMushaf(tester);
 
     // الصفحة ظهرت بالآية (نص المصحف RichText، فيلزم findRichText).
-    expect(
-      find.textContaining('بِسْمِ', findRichText: true),
-      findsOneWidget,
-    );
+    expect(find.textContaining('بِسْمِ', findRichText: true), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     // طلب التفسير كما يحدث عند النقر على الآية: الـ sheet يجب
@@ -165,26 +159,24 @@ void main() {
   });
 
   testWidgets(
-      'mushaf header does not overflow on a narrow screen with large text',
-      (tester) async {
-    // شاشة ضيقة منطقيًا (360) مع تكبير خط النظام 1.3 — إعداد
-    // واقعي (الوضع الافتراضي لكثافة البكسل في الاختبار 3.0،
-    // فلازم ضبطها على 1.0 وإلا صار العرض المنطقي 107 فقط).
-    tester.view.physicalSize = const Size(360, 640);
-    tester.view.devicePixelRatio = 1.0;
-    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-      tester.platformDispatcher.textScaleFactorTestValue = 1.0;
-    });
+    'mushaf header does not overflow on a narrow screen with large text',
+    (tester) async {
+      // شاشة ضيقة منطقيًا (360) مع تكبير خط النظام 1.3 — إعداد
+      // واقعي (الوضع الافتراضي لكثافة البكسل في الاختبار 3.0،
+      // فلازم ضبطها على 1.0 وإلا صار العرض المنطقي 107 فقط).
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.textScaleFactorTestValue = 1.0;
+      });
 
-    await pumpMushaf(tester);
+      await pumpMushaf(tester);
 
-    expect(
-      find.textContaining('بِسْمِ', findRichText: true),
-      findsOneWidget,
-    );
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.textContaining('بِسْمِ', findRichText: true), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

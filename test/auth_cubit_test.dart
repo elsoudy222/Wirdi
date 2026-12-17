@@ -62,11 +62,7 @@ void main() {
     });
 
     test('sign-up with a bad email emits AuthError', () async {
-      await cubit.signUp(
-        name: 'سعيد',
-        email: 'bad-email',
-        password: '123456',
-      );
+      await cubit.signUp(name: 'سعيد', email: 'bad-email', password: '123456');
       expect(cubit.state, isA<AuthError>());
     });
 
@@ -86,22 +82,25 @@ void main() {
   });
 
   group('demo-mode flow (photo is optional)', () {
-    test('sign-up without a photo authenticates with the chosen avatar', () async {
-      await cubit.signUp(
-        name: 'سعيد',
-        email: 'user@example.com',
-        password: '123456',
-        avatarIndex: 2,
-      );
-      final state = cubit.state;
-      expect(state, isA<AuthAuthenticated>());
-      final profile = (state as AuthAuthenticated).profile;
-      expect(profile.name, 'سعيد');
-      expect(profile.email, 'user@example.com');
-      expect(profile.avatarIndex, 2);
-      expect(profile.photoPath, isNull);
-      expect(profile.isDemo, isTrue);
-    });
+    test(
+      'sign-up without a photo authenticates with the chosen avatar',
+      () async {
+        await cubit.signUp(
+          name: 'سعيد',
+          email: 'user@example.com',
+          password: '123456',
+          avatarIndex: 2,
+        );
+        final state = cubit.state;
+        expect(state, isA<AuthAuthenticated>());
+        final profile = (state as AuthAuthenticated).profile;
+        expect(profile.name, 'سعيد');
+        expect(profile.email, 'user@example.com');
+        expect(profile.avatarIndex, 2);
+        expect(profile.photoPath, isNull);
+        expect(profile.isDemo, isTrue);
+      },
+    );
 
     test('sign-up with a photo path keeps it on the profile', () async {
       await cubit.signUp(

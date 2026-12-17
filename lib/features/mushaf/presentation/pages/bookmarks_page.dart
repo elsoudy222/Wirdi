@@ -48,9 +48,9 @@ class _BookmarksPageState extends State<BookmarksPage> {
     await _cubit.removeBookmark(page);
     _refresh();
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text(AppStrings.bookmarkRemoved)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text(AppStrings.bookmarkRemoved)));
     }
   }
 
@@ -123,10 +123,8 @@ class _BookmarksPageState extends State<BookmarksPage> {
                           tooltip: AppStrings.bookmarkDelete,
                           onPressed: () => _delete(info.page),
                         ),
-                        onTap: () => context.push(
-                          AppRouter.mushaf,
-                          extra: info.page,
-                        ),
+                        onTap: () =>
+                            context.push(AppRouter.mushaf, extra: info.page),
                       ),
                     );
                   },

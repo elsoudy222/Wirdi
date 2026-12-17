@@ -41,14 +41,8 @@ void main() {
     expect(pages.length, 604);
 
     // Every ayah is on a valid page (1..604) and juz (1..30).
-    expect(
-      ayahs.every((a) => a.page >= 1 && a.page <= 604),
-      isTrue,
-    );
-    expect(
-      ayahs.every((a) => a.juz >= 1 && a.juz <= 30),
-      isTrue,
-    );
+    expect(ayahs.every((a) => a.page >= 1 && a.page <= 604), isTrue);
+    expect(ayahs.every((a) => a.juz >= 1 && a.juz <= 30), isTrue);
 
     // Page 1 starts at Al-Fatiha 1:1 (the Basmala).
     final page1 =

@@ -80,7 +80,11 @@ class PrayerPage extends StatelessWidget {
                         AppDateUtils.formatTimeOfDay(prayer.time),
                         style: AppTextStyles.title.copyWith(
                           color: isNext
-                              ? AppColors.primary
+                              ? Theme.of(context).brightness == Brightness.dark
+                                    ? AppColors.goldLight
+                                    : AppColors.primary
+                              : Theme.of(context).brightness == Brightness.dark
+                              ? AppColors.textOnDark
                               : AppColors.textDark,
                         ),
                       ),

@@ -40,7 +40,7 @@ class AppTextField extends StatelessWidget {
         labelStyle: AppTextStyles.bodyMuted,
         hintStyle: AppTextStyles.bodyMuted,
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: Theme.of(context).cardTheme.color,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.disabled),

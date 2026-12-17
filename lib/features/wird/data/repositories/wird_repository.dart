@@ -22,12 +22,7 @@ abstract class WirdRepository {
 }
 
 class WirdRepositoryImpl implements WirdRepository {
-  WirdRepositoryImpl(
-    this._local,
-    this._remote,
-    this._supabase,
-    this._localDb,
-  );
+  WirdRepositoryImpl(this._local, this._remote, this._supabase, this._localDb);
 
   final WirdLocalDataSource _local;
   final WirdRemoteDataSource _remote;

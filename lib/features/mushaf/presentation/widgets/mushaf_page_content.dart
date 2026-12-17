@@ -98,11 +98,7 @@ class _MushafPageContentState extends State<MushafPageContent> {
   // أرقام عربية مشرقية (١٢٣) لأرقام الآيات كما في المصحف.
   static String _arabicDigits(int value) {
     const digits = '٠١٢٣٤٥٦٧٨٩';
-    return value
-        .toString()
-        .split('')
-        .map((c) => digits[int.parse(c)])
-        .join();
+    return value.toString().split('').map((c) => digits[int.parse(c)]).join();
   }
 
   @override
@@ -116,7 +112,9 @@ class _MushafPageContentState extends State<MushafPageContent> {
     }
 
     return Container(
-      color: AppColors.mushafCream,
+      color: Theme.of(context).brightness == Brightness.dark
+          ? AppColors.darkMushaf
+          : AppColors.mushafCream,
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         child: Column(
@@ -148,9 +146,7 @@ class _MushafPageContentState extends State<MushafPageContent> {
               // في هذه الصفحة (أول آية فيها رقم 1)؛ أما استكمال
               // سورة من الصفحة السابقة فلا عنوان له.
               if (entry.value.first.number == 1)
-                _SurahHeader(
-                  name: state.surahNames[entry.key] ?? '',
-                ),
+                _SurahHeader(name: state.surahNames[entry.key] ?? ''),
               RichText(
                 textAlign: TextAlign.justify,
                 text: TextSpan(
@@ -162,8 +158,9 @@ class _MushafPageContentState extends State<MushafPageContent> {
                         recognizer: _recognizerFor(ayah),
                         style: _isInRepeatRange(ayah)
                             ? AppTextStyles.mushaf.copyWith(
-                                backgroundColor: AppColors.goldLight
-                                    .withValues(alpha: 0.45),
+                                backgroundColor: AppColors.goldLight.withValues(
+                                  alpha: 0.45,
+                                ),
                               )
                             : null,
                       ),
@@ -222,12 +219,18 @@ class _SurahHeader extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.gold),
         borderRadius: BorderRadius.circular(12),
-        color: AppColors.surface,
+        color: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.darkSurface
+            : AppColors.surface,
       ),
       child: Text(
         'سورة $name',
         textAlign: TextAlign.center,
-        style: AppTextStyles.headline.copyWith(color: AppColors.primary),
+        style: AppTextStyles.headline.copyWith(
+          color: Theme.of(context).brightness == Brightness.dark
+              ? AppColors.goldLight
+              : AppColors.primary,
+        ),
       ),
     );
   }

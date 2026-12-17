@@ -19,8 +19,7 @@ import 'mushaf_state.dart';
 // - التكرار هنا «اختيار» فقط: نحفظه في SharedPreferences،
 //   والتشغيل الصوتي نفسه يأتي في M3.
 class MushafCubit extends Cubit<MushafState> {
-  MushafCubit(this._repository, this._localDb)
-    : super(const MushafInitial()) {
+  MushafCubit(this._repository, this._localDb) : super(const MushafInitial()) {
     // استرجاع اختيار التكرار المحفوظ من الجلسة السابقة.
     final saved = _localDb.repeatPreference;
     _repeatMode = switch (saved.mode) {
@@ -92,12 +91,10 @@ class MushafCubit extends Cubit<MushafState> {
       _repository.getBookmarkedPages();
 
   // خريطة أسماء السور (لعرض أسماء السور في صفحة الإشارات).
-  Future<Map<int, String>> getSurahNames() =>
-      _repository.getSurahNames();
+  Future<Map<int, String>> getSurahNames() => _repository.getSurahNames();
 
   // حذف إشارة مرجعية من صفحة الإشارات.
-  Future<void> removeBookmark(int page) =>
-      _repository.removeBookmark(page);
+  Future<void> removeBookmark(int page) => _repository.removeBookmark(page);
 
   // تبديل الإشارة المرجعية للصفحة الحالية.
   Future<void> toggleBookmark() async {

@@ -24,13 +24,12 @@ class QuranSeeder {
   Future<void> seedIfNeeded() async {
     // فحص سريع: هل توجد آية واحدة على الأقل؟ إن وُجدت فالبيانات
     // مزروعة من قبل، ولا نفعل شيئًا.
-    final existing =
-        await (_db.select(_db.ayahs)..limit(1)).get();
+    final existing = await (_db.select(_db.ayahs)..limit(1)).get();
     if (existing.isNotEmpty) return;
 
-    final quranJson =
-        jsonDecode(await rootBundle.loadString(quranAsset))
-            as Map<String, dynamic>;
+    final quranJson = jsonDecode(
+      await rootBundle.loadString(quranAsset),
+    ) as Map<String, dynamic>;
     final pagesJson =
         jsonDecode(await rootBundle.loadString(pagesAsset)) as List<dynamic>;
 

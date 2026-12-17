@@ -124,4 +124,81 @@ class LocalDatabase {
     await _prefs?.remove(_demoUserAvatarKey);
     await _prefs?.remove(_demoUserPhotoKey);
   }
+
+  // ---- M3: الإعدادات (حجم الخط، المظهر، تعديل الهجري) ----
+  static const String _fontSizeKey = 'settings_font_size';
+  static const String _themeModeKey = 'settings_theme_mode';
+  static const String _hijriAdjustKey = 'settings_hijri_adjust';
+
+  String? get fontSizeSetting => _prefs?.getString(_fontSizeKey);
+  String? get themeModeSetting => _prefs?.getString(_themeModeKey);
+  int get hijriAdjust => _prefs?.getInt(_hijriAdjustKey) ?? 0;
+
+  Future<void> saveFontSizeSetting(String value) async {
+    await _prefs?.setString(_fontSizeKey, value);
+  }
+
+  Future<void> saveThemeModeSetting(String value) async {
+    await _prefs?.setString(_themeModeKey, value);
+  }
+
+  Future<void> saveHijriAdjust(int days) async {
+    await _prefs?.setInt(_hijriAdjustKey, days.clamp(-2, 2));
+  }
+
+  // ---- M3: وردك اليوم (قائمة يومية + سلسلة الالتزام) ----
+  // القائمة تُحفظ خريطة JSON: "2026-12-16": ["morning","tasbih"].
+  static const String _checklistKey = 'daily_checklist';
+  static const String _streakDaysKey = 'streak_days';
+
+  String? get checklistJson => _prefs?.getString(_checklistKey);
+
+  Future<void> saveChecklistJson(String json) async {
+    await _prefs?.setString(_checklistKey, json);
+  }
+
+  /// أيام إتمام القائمة أو الورد (yyyy-MM-dd) لحساب السلسلة.
+  List<String> get streakDays =>
+      _prefs?.getStringList(_streakDaysKey) ?? const [];
+
+  Future<void> saveStreakDays(List<String> days) async {
+    await _prefs?.setStringList(_streakDaysKey, days);
+  }
+
+  // ---- M3: الأذكار (المفضلة + حجم خط شاشة الذكر) ----
+  static const String _adhkarFavoritesKey = 'adhkar_favorites';
+  static const String _adhkarFontScaleKey = 'adhkar_font_scale';
+
+  /// مفاتيح الأذكار المفضلة بصيغة "categoryId:index".
+  List<String> get adhkarFavorites =>
+      _prefs?.getStringList(_adhkarFavoritesKey) ?? const [];
+
+  Future<void> saveAdhkarFavorites(List<String> keys) async {
+    await _prefs?.setStringList(_adhkarFavoritesKey, keys);
+  }
+
+  double get adhkarFontScale => _prefs?.getDouble(_adhkarFontScaleKey) ?? 1.0;
+
+  Future<void> saveAdhkarFontScale(double scale) async {
+    await _prefs?.setDouble(_adhkarFontScaleKey, scale.clamp(0.8, 1.8));
+  }
+
+  // ---- M3: المسبحة (مجاميع كلية لكل ذكر + آخر اختيار) ----
+  static const String _tasbihTotalsKey = 'tasbih_totals';
+  static const String _tasbihPhraseKey = 'tasbih_phrase';
+  static const String _tasbihTargetKey = 'tasbih_target';
+
+  String? get tasbihTotalsJson => _prefs?.getString(_tasbihTotalsKey);
+
+  Future<void> saveTasbihTotalsJson(String json) async {
+    await _prefs?.setString(_tasbihTotalsKey, json);
+  }
+
+  String? get tasbihPhrase => _prefs?.getString(_tasbihPhraseKey);
+  int? get tasbihTarget => _prefs?.getInt(_tasbihTargetKey);
+
+  Future<void> saveTasbihChoice({String? phrase, int? target}) async {
+    if (phrase != null) await _prefs?.setString(_tasbihPhraseKey, phrase);
+    if (target != null) await _prefs?.setInt(_tasbihTargetKey, target);
+  }
 }

@@ -71,9 +71,8 @@ class _SignUpPageState extends State<SignUpPage> {
           if (state is AuthAuthenticated) {
             context.go(AppRouter.home);
           } else if (state is AuthError) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(state.message)));
           }
         },
         builder: (context, state) {
@@ -121,10 +120,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 onSubmitted: (_) => _submit(),
               ),
               const SizedBox(height: 8),
-              Text(
-                AppStrings.requiredFieldMark,
-                style: AppTextStyles.caption,
-              ),
+              Text(AppStrings.requiredFieldMark, style: AppTextStyles.caption),
               const SizedBox(height: 24),
               PrimaryButton(
                 label: AppStrings.signUpTitle,

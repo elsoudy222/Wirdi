@@ -48,7 +48,10 @@ class LocationService {
           timeLimit: const Duration(seconds: 10),
         ),
       );
-      return resolve(latitude: position.latitude, longitude: position.longitude);
+      return resolve(
+        latitude: position.latitude,
+        longitude: position.longitude,
+      );
     } catch (_) {
       // أي خطأ (منصة غير مدعومة، مهلة، غيره) → القاهرة.
       return cairoFallback;

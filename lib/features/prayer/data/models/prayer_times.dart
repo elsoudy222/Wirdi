@@ -119,8 +119,9 @@ class DayPrayerTimes extends Equatable {
 /// (e.g. "١٥ رمضان ١٤٤٧"). Pure offline calculation via the hijri
 /// package; used by both the local and the remote datasource so the
 /// Hijri date never depends on the network.
-String hijriDateString(DateTime date) {
+/// [adjustDays] هو تعديل المستخدم من الإعدادات (−2..+2، M3).
+String hijriDateString(DateTime date, {int adjustDays = 0}) {
   HijriCalendar.setLocal('ar');
-  final hijri = HijriCalendar.fromDate(date);
+  final hijri = HijriCalendar.fromDate(date.add(Duration(days: adjustDays)));
   return hijri.toFormat('dd MMMM yyyy');
 }

@@ -34,9 +34,7 @@ class CurrentWirdCard extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.all(16),
                   child: Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.primary,
-                    ),
+                    child: CircularProgressIndicator(color: AppColors.primary),
                   ),
                 ),
               );
@@ -72,7 +70,10 @@ class CurrentWirdCard extends StatelessWidget {
                       const SizedBox(height: 12),
                       LinearProgressIndicator(
                         value: progress.progressFraction,
-                        backgroundColor: AppColors.cream,
+                        backgroundColor:
+                            Theme.of(context).brightness == Brightness.dark
+                            ? AppColors.darkSurfaceLight
+                            : AppColors.cream,
                         color: AppColors.primary,
                         minHeight: 8,
                       ),
@@ -116,9 +117,8 @@ class CurrentWirdCard extends StatelessWidget {
                               label: AppStrings.finishedReading,
                               enabled: loaded.canComplete,
                               onPressed: loaded.canComplete
-                                  ? () => context
-                                        .read<WirdCubit>()
-                                        .completeWird()
+                                  ? () =>
+                                        context.read<WirdCubit>().completeWird()
                                   : null,
                             ),
                           ),
